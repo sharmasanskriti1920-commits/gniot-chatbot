@@ -92,37 +92,7 @@
     <input id="msg" placeholder="Message">
     <button onclick="send()">Send</button>
 <script>
-const appId = new IBMCloudAppID();
 
-// Teri IBM IDs
-const config = {
-    clientId: "12e32b65-099f-47af-817f-e4e1ad01dadf",
-    discoveryEndpoint: "https://au-syd.appid.cloud.ibm.com/oauth/v4/6c7af665-6c37-440a-802d-2ff58ebb21bc/.well-known/openid-configuration",
-    redirectUri: "https://gniot-sanskar.github.io/gniot-chatbot-demo"
-};
-
-// IMPORTANT: init ka wait karo
-appId.init(config).then(() => {
-    console.log("AppID Initialized ✅");
-
-    // Button kaam ab yaha lagega
-    document.getElementById('loginBtn').onclick = () => appId.signin();
-    document.getElementById('logoutBtn').onclick = () => { appId.signout(); location.reload(); };
-
-    // Login check
-    appId.getUserInfo().then(user => {
-        if(user) {
-            document.getElementById('loginBtn').style.display = 'none';
-            document.getElementById('logoutBtn').style.display = 'inline-block';
-            document.getElementById('userEmail').innerText = 'Hi ' + user.email;
-            document.getElementById('chatContainer').style.display = 'block'; // chatbot on
-        }
-    });
-
-}).catch(err => {
-    console.error("AppID Init Error:", err);
-    alert("Login setup failed. Console me error dekh");
-});
 
 // TERA PURANA CHATBOT WALA FUNCTION
 async function send(){
