@@ -41,18 +41,14 @@ document.getElementById('msg').addEventListener("keypress", function(event) {
     if (event.key === "Enter") send();
 });
 </script></div>
-   <script>
+ <script>
   window.watsonAssistantChatOptions = {
       integrationID: "217788c1-cffe-4470-8dc5-f0119ea52f88",
-      region: "us-south",
+      region: "us-south", 
       serviceInstanceID: "846b4021-97d4-4eb4-a810-3886f9287b79",
-      onLoad: async (instance) => { await instance.render(); } // YE LINE ADD KI
+      onLoad: async (instance) => { await instance.render(); }
   };
-  setTimeout(function(){
-    const t=document.createElement('script');
-    t.src="https://web-chat.global.assistant.watson.cloud.ibm.com/versions/latest/WatsonAssistantChatEntry.js";
-    document.head.appendChild(t);
-  });
 </script>
+<script src="https://web-chat.global.assistant.watson.cloud.ibm.com/versions/latest/WatsonAssistantChatEntry.js" defer></script>
 </body>
 </html>
