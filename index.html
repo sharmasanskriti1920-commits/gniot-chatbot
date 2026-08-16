@@ -24,25 +24,7 @@
 <script>
 
 
-    // Button kaam ab yaha lagega
-    document.getElementById('loginBtn').onclick = () => appId.signin();
-    document.getElementById('logoutBtn').onclick = () => { appId.signout(); location.reload(); };
-
-    // Login check
-    appId.getUserInfo().then(user => {
-        if(user) {
-            document.getElementById('loginBtn').style.display = 'none';
-            document.getElementById('logoutBtn').style.display = 'inline-block';
-            document.getElementById('userEmail').innerText = 'Hi ' + user.email;
-            document.getElementById('chatContainer').style.display = 'block'; // chatbot on
-        }
-    });
-
-}).catch(err => {
-    console.error("AppID Init Error:", err);
-    alert("Login setup failed. Console me error dekh");
-});
-
+  
 // TERA PURANA CHATBOT WALA FUNCTION
 async function send(){
     let m = document.getElementById('msg').value;
