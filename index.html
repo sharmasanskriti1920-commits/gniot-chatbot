@@ -59,12 +59,18 @@ document.getElementById('msg').addEventListener("keypress", function(event) {
     if (event.key === "Enter") send();
 });
 </script></div>
-    <script>
+   <script>
   window.watsonAssistantChatOptions = {
-    integrationID: "217780c1-cffe-4470-8dc5-f0119ea52f88", // The ID of this integration.
-    region: "us-south", // The region your integration is hosted in.
-    serviceInstanceID: "846b4021-97d4-4eb4-a410-3886f9207b79", // The ID of your service instance.
+      integrationID: "217788c1-cffe-4470-8dc5-f0119ea52f88",
+      region: "us-south",
+      serviceInstanceID: "846b4021-97d4-4eb4-a810-3886f9287b79",
+      onLoad: async (instance) => { await instance.render(); } // YE LINE ADD KI
+  };
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.cloud.ibm.com/versions/latest/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
 </script>
-<script src="https://web-chat.global.assistant.watson.cloud.ibm.com/versions/latest/WatsonAssistantChatEntry.js"></script>
 </body>
 </html>
